@@ -13,6 +13,7 @@ Muat file ini saat menulis README, panduan, runbook, ADR, dokumentasi API, lapor
 - Tulis teks tautan yang menjelaskan tujuan. Hindari "klik di sini".
 - Jangan salin kode, output, atau pesan error panjang. Kutip bagian yang relevan.
 - Jangan ulang informasi di ringkasan, contoh, dan tabel.
+- Jangan tulis kalimat pengantar yang mengulang isi daftar.
 
 ## Struktur README
 
@@ -23,6 +24,8 @@ Muat file ini saat menulis README, panduan, runbook, ADR, dokumentasi API, lapor
 5. Konfigurasi penting.
 6. Troubleshooting umum.
 7. Tautan referensi.
+
+Bagian verifikasi dan troubleshooting wajib ada untuk README alat atau prosedur. Jika tidak ada troubleshooting, tulis "Tidak ada troubleshooting yang diketahui" dan sebutkan batasannya.
 
 ## Struktur runbook
 
@@ -52,6 +55,39 @@ Muat file ini saat menulis README, panduan, runbook, ADR, dokumentasi API, lapor
 7. Daftar error.
 8. Catatan keamanan atau batas.
 
+## Struktur review kode
+
+1. Temuan: tingkat, lokasi, dan perilaku yang salah.
+2. Bukti: kutip kode lama yang bermasalah.
+3. Dampak: akibat nyata pada pengguna atau sistem.
+4. Perbaikan: kode atau langkah yang mengganti perilaku lama.
+5. Verifikasi: tes atau pemeriksaan yang membuktikan perbaikan.
+
+## Template README
+
+```markdown
+# [Nama alat]
+
+[Kalimat tujuan.]
+
+## Prasyarat
+
+- [Syarat]
+
+## Langkah
+
+1. [Perintah imperatif].
+2. [Perintah imperatif].
+
+## Verifikasi
+
+[Status atau hasil yang diharapkan.]
+
+## Troubleshooting
+
+- **Gejala:** [gejala]. **Penyebab:** [penyebab]. **Perbaikan:** [perbaikan].
+```
+
 ## Template prosedur
 
 ```markdown
@@ -72,5 +108,31 @@ Muat file ini saat menulis README, panduan, runbook, ADR, dokumentasi API, lapor
 
 ## Troubleshooting
 
-- **Gejala:** [gejala]. **Penyebab:** [penyebab]. **Perbaikan:** [langkah].
+- **Gejala:** [gejala]. **Penyebab:** [penyebab]. **Perbaikan:** [perbaikan].
+```
+
+## Template review kode
+
+```markdown
+## Temuan
+
+**[Tingkat]:** [masalah].
+
+## Bukti
+
+```[bahasa]
+[Kode lama]
+```
+
+## Dampak
+
+[Dampak nyata.]
+
+## Perbaikan
+
+[Perubahan yang disarankan.]
+
+## Verifikasi
+
+[Tes atau pemeriksaan yang membuktikan perbaikan.]
 ```

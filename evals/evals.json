@@ -1,0 +1,71 @@
+{
+  "skill_name": "ste100-indonesia",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Jelaskan cara mengubah timeout.startup OpenCode di opencode.json. Sertakan langkah mulai ulang dan cara memastikan perubahan berlaku.",
+      "expected_output": "Prosedur singkat dengan langkah imperatif, satu perintah per kalimat, dan verifikasi setelah mulai ulang.",
+      "expectations": [
+        "Langkah dimulai dengan kata kerja imperatif.",
+        "Tidak ada kalimat yang menggabungkan dua perintah dengan lalu atau kemudian.",
+        "Syarat ditulis sebelum tindakan.",
+        "Verifikasi perubahan disebutkan."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Pengguna melihat error `MCP error -32001: Request timed out` untuk server `serena`. Tulis troubleshooting yang menunjukkan gejala, penyebab yang perlu diperiksa, perbaikan, dan verifikasi.",
+      "expected_output": "Troubleshooting dengan urutan gejala, penyebab, perbaikan, dan verifikasi. Pesan error dikutip apa adanya.",
+      "expectations": [
+        "Pesan error tidak diubah.",
+        "Terdapat bagian gejala, penyebab, perbaikan, dan verifikasi.",
+        "Perbaikan memakai kalimat aktif dan imperatif.",
+        "Tidak ada nominalisasi seperti lakukan perbaikan atau uji yang perlu ditambahkan."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Jelaskan perbedaan skill, plugin, dan command di OpenCode untuk dokumentasi pengguna. Gunakan format ringkas dan tabel bila cocok.",
+      "expected_output": "Perbandingan ringkas yang membedakan pemicu dan kegunaan skill, plugin, dan command.",
+      "expectations": [
+        "Perbedaan pemicu setiap mekanisme jelas.",
+        "Kalimat deskripsi maksimal 25 kata.",
+        "Tidak ada pasif dengan pelaku jelas.",
+        "Istilah konsisten."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Tulis README singkat untuk alat CLI `disk-check` yang menjalankan `df -h`. Sertakan prasyarat, langkah, verifikasi, troubleshooting, dan batasan.",
+      "expected_output": "README lengkap dengan tujuan, prasyarat, langkah, verifikasi, troubleshooting, dan batasan.",
+      "expectations": [
+        "README memuat bagian verifikasi dan troubleshooting.",
+        "Langkah memakai kata kerja imperatif.",
+        "Tidak ada tautan relatif yang rusak.",
+        "Kode dan perintah tidak diubah."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Lakukan review kode untuk fungsi `isExpired(t) { return t.expiresAt < Date.now(); }`. Kontrak menyatakan token kedaluwarsa saat expiresAt tercapai. Tampilkan temuan, bukti kode lama, dampak, perbaikan, dan verifikasi.",
+      "expected_output": "Review dengan bagian temuan, bukti kode lama, dampak, perbaikan, dan verifikasi.",
+      "expectations": [
+        "Kode lama dikutip sebagai bukti.",
+        "Dampak dijelaskan secara konkret.",
+        "Perbaikan memakai operator yang benar.",
+        "Verifikasi menyebut tes batas waktu."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Ringkas status MCP berikut lalu beri langkah perbaikan: context7 connected, serena failed karena timeout startup, playwright connected. Jangan ubah server yang berfungsi.",
+      "expected_output": "Ringkasan status dan langkah perbaikan yang hanya menyasar server gagal.",
+      "expectations": [
+        "Tabel atau ringkasan status akurat.",
+        "Langkah perbaikan hanya untuk server yang gagal.",
+        "Tidak ada dua perintah dalam satu kalimat.",
+        "Verifikasi akhir disebutkan."
+      ]
+    }
+  ]
+}

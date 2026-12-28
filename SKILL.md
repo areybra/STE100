@@ -1,7 +1,8 @@
 ---
 name: ste100-indonesia
 description: "Use proactively for any Indonesian prose or artifact — responses, documentation, README, runbooks, ADRs, API docs, reports, review notes, or summaries — even without mentioning STE100 or calling the skill. Adapts ASD-STE100 principles for clear, dense, token-efficient Indonesian: short sentences, active imperative steps, consistent terms, explicit references."
-version: 1.2.0
+metadata:
+  version: 1.2.1
 ---
 
 # STE100 Indonesia
@@ -27,16 +28,16 @@ Hemat token berarti padat, bukan pendek. Jangan hapus syarat, risiko, atau langk
 ## Aturan inti
 
 - **Kalimat:** maksimal 20 kata untuk prosedur dan 25 kata untuk deskripsi. Jika lebih, pecah menjadi kalimat utuh. Jangan jadi fragmen.
-- **Aksi:** satu perintah per kalimat. Mulai langkah dengan kata kerja imperatif. Pisahkan perintah dari penjelasan.
-- **Aktif:** pakai kalimat aktif. Pakai pasif hanya jika pelaku tidak diketahui.
+- **Aksi:** satu perintah per kalimat. Mulai langkah dengan kata kerja imperatif. Pisahkan perintah dari penjelasan. Jangan gabungkan dua perintah dengan `, lalu`, `lalu`, `kemudian`, atau `dan`.
+- **Aktif:** pakai kalimat aktif. Jangan pakai pasif jika pelaku diketahui. Pakai pasif hanya jika pelaku tidak diketahui.
 - **Syarat:** tulis syarat sebelum tindakan. Contoh: "Jika file belum ada, buat file baru."
 - **Istilah:** satu istilah untuk satu konsep. Ikuti istilah pengguna. Pertahankan nama produk, file, perintah, dan identifier. Jelaskan istilah asing yang belum umum saat pertama muncul.
 - **Referensi:** tulis subjek, kata kerja, dan objek. Ganti "ini", "itu", "hal tersebut", atau "-nya" yang kabur dengan noun spesifik. Hindari rantai "yang".
-- **Buang:** nominalisasi ("dilakukan pemeriksaan" menjadi "periksa"), hedging, idiom, metafora, hiperbola, frasa benda lebih dari tiga kata inti, modal kabur, dan negasi ganda.
+- **Buang:** nominalisasi, hedging, idiom, metafora, hiperbola, frasa benda lebih dari tiga kata inti, modal kabur, dan negasi ganda. Contoh: `lakukan perbaikan` → `perbaiki`; `hindari akar masalah` → `jangan andalkan asumsi`.
 - **Paragraf:** satu topik, maksimal enam kalimat. Pakai daftar bernomor untuk urutan dan poin untuk hal sejajar.
 - **Peringatan:** tulis sebelum perintah berisiko. Mulai dengan perintah atau kondisi. Sebutkan akibat dan kondisi aman.
 - **Kode:** jangan ubah kode, perintah, nama file, API, atau pesan error. Kutip error apa adanya. Jelaskan dengan kalimat sendiri.
-- **Basa-basi:** mulai dengan hasil atau langkah pertama. Buang pembuka dan penutup kosong.
+- **Basa-basi:** mulai dengan hasil atau langkah pertama. Buang pembuka dan penutup kosong. Jangan tulis kalimat pengantar yang mengulang isi daftar.
 
 ## Hemat token dan informasi
 
@@ -58,6 +59,7 @@ Saat menulis dokumentasi, muat [references/dokumentasi.md](references/dokumentas
 - Tulis informasi sekali di tempat yang tepat. Gunakan tautan silang, bukan salinan.
 - Mulai dokumen dengan tujuan dan pembaca utama.
 - Urutkan materi: prasyarat, langkah, verifikasi, troubleshooting.
+- Untuk README alat atau prosedur, sertakan bagian verifikasi dan troubleshooting.
 - Gunakan heading yang spesifik. Hindari heading "Info" atau "Lainnya".
 - Tulis peringatan sebelum langkah berisiko.
 - Gunakan tabel untuk referensi atau perbandingan. Jangan pakai tabel untuk paragraf.
@@ -68,9 +70,23 @@ Saat menulis dokumentasi, muat [references/dokumentasi.md](references/dokumentas
 | Jenis jawaban | Urutan |
 |---|---|
 | Jawaban singkat | hasil, lalu alasan singkat |
-| Prosedur | tujuan, langkah bernomor, hasil atau verifikasi |
+| Prosedur | tujuan, langkah bernomor, verifikasi |
 | Troubleshooting | gejala, penyebab, perbaikan, verifikasi |
-| Review atau audit | temuan, bukti, dampak, perbaikan |
+| README alat | tujuan, prasyarat, langkah, verifikasi, troubleshooting |
+| Review atau audit | temuan, bukti, dampak, perbaikan, verifikasi |
+
+## Glosarium ringkas
+
+Pilih satu istilah per jawaban. Ikuti istilah pengguna jika pengguna memakai istilah lain.
+
+| Konsep | Gunakan | Hindari |
+|---|---|---|
+| Menjalankan perintah | `jalankan perintah` | `eksekusi perintah`, `laksanakan perintah` |
+| Memeriksa | `periksa` | `cek` |
+| File | `file` | `berkas` |
+| Instalasi | `pasang` | `instal` kecuali nama perintah atau UI |
+| Pengaturan | `konfigurasi` untuk isi atau file; `pengaturan` untuk UI | mencampur keduanya untuk hal yang sama |
+| Penghapusan | `hapus` | `delete` kecuali nama perintah |
 
 ## Batas
 
@@ -82,9 +98,12 @@ Saat menulis dokumentasi, muat [references/dokumentasi.md](references/dokumentas
 
 - [ ] Setiap kalimat utuh dan membawa informasi.
 - [ ] Langkah aktif, imperatif, dan satu perintah per kalimat.
+- [ ] Tidak ada dua perintah yang digabung dengan `lalu`, `kemudian`, atau `dan`.
 - [ ] Syarat sebelum tindakan.
 - [ ] Istilah konsisten dan referensi eksplisit.
-- [ ] Tidak ada pengulangan, basa-basi, atau detail tidak perlu.
+- [ ] Tidak ada nominalisasi, idiom, pasif dengan pelaku jelas, atau pengulangan.
+- [ ] README alat memuat verifikasi dan troubleshooting.
+- [ ] Review kode memuat bukti kode lama dan verifikasi.
 - [ ] Kode dan error tidak berubah; peringatan muncul sebelum perintah.
 
 ## Referensi

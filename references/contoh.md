@@ -154,7 +154,7 @@ Baik:
 >
 > **Tinggi:** `isExpired` memakai `<`. Jika kontrak token menyatakan token kedaluwarsa pada `expiresAt`, token yang kedaluwarsa tepat waktu masih dianggap valid.
 >
-> Bukti:
+> ## Bukti
 >
 > ```ts
 > return token.expiresAt < Date.now();
@@ -199,8 +199,12 @@ Baik:
 >
 > ## Verifikasi
 >
-> Server aktif menampilkan `connected`. Jika ada server yang gagal, lihat [panduan troubleshooting](troubleshooting.md).
+> Server aktif menampilkan `connected`.
+>
+> ## Troubleshooting
+>
+> - **Gejala:** server menampilkan `failed`. **Penyebab:** konfigurasi atau dependensi tidak valid. **Perbaikan:** perbaiki konfigurasi server. Jalankan ulang OpenCode.
 >
 > ## Referensi
 >
-> - [Konfigurasi MCP](docs/mcp.md)
+> - [Troubleshooting](#troubleshooting)
