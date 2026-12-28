@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.2.0 - 2026-12-28
+
+### Added
+
+- Cakupan dokumentasi: README, runbook, ADR, dokumentasi API, laporan, dan review.
+- Panduan dokumentasi di `references/dokumentasi.md`.
+- Contoh README singkat di `references/contoh.md`.
+
+### Changed
+
+- Deskripsi skill dan `AGENTS.md` memicu skill secara proaktif.
+- Skill aktif untuk jawaban, dokumentasi, dan artefak kerja.
+
 ## v1.1.0 - 2026-12-28
 
 ### Added

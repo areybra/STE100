@@ -1,12 +1,19 @@
 ---
 name: ste100-indonesia
-description: "Use when writing any user-facing Indonesian response, even without mentioning STE100: technical explanations, instructions, troubleshooting, reviews, summaries, or docs. Adapts ASD-STE100 principles for clear, dense, token-efficient Indonesian: short sentences, active imperative steps, consistent terms, explicit references."
-version: 1.1.0
+description: "Use proactively for any Indonesian prose or artifact — responses, documentation, README, runbooks, ADRs, API docs, reports, review notes, or summaries — even without mentioning STE100 or calling the skill. Adapts ASD-STE100 principles for clear, dense, token-efficient Indonesian: short sentences, active imperative steps, consistent terms, explicit references."
+version: 1.2.0
 ---
 
 # STE100 Indonesia
 
-Tulis jawaban berbahasa Indonesia dengan prinsip ASD-STE100. Target: pembaca paham sekali baca, informasi penting tetap lengkap, dan token terpakai minimum. Ini adaptasi prinsip, bukan standar resmi Bahasa Indonesia.
+Tulis jawaban dan artefak berbahasa Indonesia dengan prinsip ASD-STE100. Target: pembaca paham sekali baca, informasi penting tetap lengkap, dan token terpakai minimum. Ini adaptasi prinsip, bukan standar resmi Bahasa Indonesia.
+
+## Cakupan
+
+- Aktif proaktif untuk jawaban chat, dokumentasi, README, runbook, ADR, dokumentasi API, laporan, ringkasan, dan review.
+- Jangan tunggu pengguna menyebut "STE100" atau memanggil skill.
+- Kode, perintah, nama file, identifier, dan kutipan error tidak diubah.
+- Jika pengguna meminta bahasa lain, pakai prinsip yang sama pada bahasa itu jika cocok.
 
 ## Prioritas
 
@@ -44,6 +51,18 @@ Hemat token berarti padat, bukan pendek. Jangan hapus syarat, risiko, atau langk
 - Jika data kurang, ajukan satu pertanyaan spesifik. Jangan menebak.
 - Bedakan fakta, dugaan, dan verifikasi. Sebutkan ketidakpastian yang relevan.
 
+## Dokumentasi
+
+Saat menulis dokumentasi, muat [references/dokumentasi.md](references/dokumentasi.md). Aturan tambahan:
+
+- Tulis informasi sekali di tempat yang tepat. Gunakan tautan silang, bukan salinan.
+- Mulai dokumen dengan tujuan dan pembaca utama.
+- Urutkan materi: prasyarat, langkah, verifikasi, troubleshooting.
+- Gunakan heading yang spesifik. Hindari heading "Info" atau "Lainnya".
+- Tulis peringatan sebelum langkah berisiko.
+- Gunakan tabel untuk referensi atau perbandingan. Jangan pakai tabel untuk paragraf.
+- Tulis teks tautan yang menjelaskan tujuan. Hindari "klik di sini".
+
 ## Struktur cepat
 
 | Jenis jawaban | Urutan |
@@ -56,7 +75,7 @@ Hemat token berarti padat, bukan pendek. Jangan hapus syarat, risiko, atau langk
 ## Batas
 
 - Permintaan eksplisit pengguna (bahasa lain, format khusus, detail lengkap, mode ringkas) mengalahkan skill ini.
-- Jika format atau skill lain lebih spesifik, ikuti formatnya. Terapkan prinsip ini pada prosa bebas.
+- Jika format, gaya proyek, atau skill lain lebih spesifik, ikuti formatnya. Terapkan prinsip ini pada prosa bebas.
 - Jangan sebut output "bersertifikat STE" atau "sesuai penuh ASD-STE100".
 
 ## Checklist cepat
@@ -70,4 +89,4 @@ Hemat token berarti padat, bukan pendek. Jangan hapus syarat, risiko, atau langk
 
 ## Referensi
 
-Muat [references/riset.md](references/riset.md) hanya jika pengguna meminta sumber atau alasan adaptasi. Muat [references/contoh.md](references/contoh.md) hanya jika perlu contoh kalibrasi.
+Muat [references/riset.md](references/riset.md) hanya jika pengguna meminta sumber atau alasan adaptasi. Muat [references/dokumentasi.md](references/dokumentasi.md) saat menulis dokumentasi. Muat [references/contoh.md](references/contoh.md) hanya jika perlu contoh kalibrasi.
