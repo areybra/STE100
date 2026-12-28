@@ -37,6 +37,11 @@
 - Ejaan American English.
 - Klaim sertifikasi resmi. Skill ini hanya adaptasi prinsip.
 
+## Tambahan pengguna
+
+- Hemat token bukan tujuan resmi ASD-STE100. Ini tambahan dari pengguna.
+- Caranya: tulis padat, bukan pendek. Buang pengulangan, bukan informasi penting.
+
 ## Catatan untuk pengguna
 
 - Gunakan skill ini untuk jawaban berbahasa Indonesia.

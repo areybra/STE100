@@ -6,6 +6,7 @@ Skill OpenCode untuk menulis jawaban Bahasa Indonesia dengan prinsip ASD-STE100.
 
 - `SKILL.md`: aturan, format, contoh, glosarium, dan checklist.
 - `references/riset.md`: sumber dan alasan adaptasi.
+- `references/contoh.md`: contoh kalibrasi.
 
 ## Pasang
 
@@ -16,3 +17,4 @@ Skill OpenCode untuk menulis jawaban Bahasa Indonesia dengan prinsip ASD-STE100.
 ## Versi
 
 - `v1.0.0`: rilis awal.
+- `v1.1.0`: aturan hemat token dan contoh kalibrasi.

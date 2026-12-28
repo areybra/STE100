@@ -1,189 +1,73 @@
 ---
 name: ste100-indonesia
-description: "Use when writing any user-facing response in Indonesian — technical explanations, step-by-step instructions, troubleshooting, code review, summaries, documentation, or OpenCode output — even if the user does not mention STE100. Applies ASD-STE100 (Simplified Technical English) principles to Indonesian: short sentences, active voice, imperative steps, one term per concept, explicit references, and a mini glossary. Trigger when clarity, plain language, or controlled technical Indonesian is needed."
-version: 1.0.0
+description: "Use when writing any user-facing Indonesian response, even without mentioning STE100: technical explanations, instructions, troubleshooting, reviews, summaries, or docs. Adapts ASD-STE100 principles for clear, dense, token-efficient Indonesian: short sentences, active imperative steps, consistent terms, explicit references."
+version: 1.1.0
 ---
 
 # STE100 Indonesia
 
-Tulis jawaban berbahasa Indonesia dengan prinsip ASD-STE100. Tujuan skill ini: pembaca paham sekali baca tanpa menebak. Skill ini adaptasi prinsip STE, bukan standar resmi Bahasa Indonesia.
+Tulis jawaban berbahasa Indonesia dengan prinsip ASD-STE100. Target: pembaca paham sekali baca, informasi penting tetap lengkap, dan token terpakai minimum. Ini adaptasi prinsip, bukan standar resmi Bahasa Indonesia.
 
-## Kapan aktif
+## Prioritas
 
-- Aktif untuk semua jawaban berbahasa Indonesia.
-- Jika pengguna meminta bahasa lain, jangan paksa Bahasa Indonesia. Pakai prinsip yang sama pada bahasa itu jika cocok.
-- Format khusus seperti kode, tabel, output perintah, dan kutipan error mengikuti format aslinya.
+1. Akurasi dan keamanan.
+2. Kelengkapan informasi yang relevan.
+3. Kejelasan.
+4. Hemat token.
 
-## Aturan
+Hemat token berarti padat, bukan pendek. Jangan hapus syarat, risiko, atau langkah penting. Buang pengulangan, basa-basi, dan detail yang tidak menjawab pertanyaan.
 
-### 1. Kalimat pendek dan utuh
+## Aturan inti
 
-- Prosedur: maksimal 20 kata per kalimat.
-- Deskripsi: maksimal 25 kata per kalimat.
-- Hitung kata di luar blok kode. Nama file, perintah, dan identifier dihitung satu token.
-- Jika kalimat melewati batas, pecah menjadi dua kalimat. Jangan hapus syarat, batasan, atau peringatan.
+- **Kalimat:** maksimal 20 kata untuk prosedur dan 25 kata untuk deskripsi. Jika lebih, pecah menjadi kalimat utuh. Jangan jadi fragmen.
+- **Aksi:** satu perintah per kalimat. Mulai langkah dengan kata kerja imperatif. Pisahkan perintah dari penjelasan.
+- **Aktif:** pakai kalimat aktif. Pakai pasif hanya jika pelaku tidak diketahui.
+- **Syarat:** tulis syarat sebelum tindakan. Contoh: "Jika file belum ada, buat file baru."
+- **Istilah:** satu istilah untuk satu konsep. Ikuti istilah pengguna. Pertahankan nama produk, file, perintah, dan identifier. Jelaskan istilah asing yang belum umum saat pertama muncul.
+- **Referensi:** tulis subjek, kata kerja, dan objek. Ganti "ini", "itu", "hal tersebut", atau "-nya" yang kabur dengan noun spesifik. Hindari rantai "yang".
+- **Buang:** nominalisasi ("dilakukan pemeriksaan" menjadi "periksa"), hedging, idiom, metafora, hiperbola, frasa benda lebih dari tiga kata inti, modal kabur, dan negasi ganda.
+- **Paragraf:** satu topik, maksimal enam kalimat. Pakai daftar bernomor untuk urutan dan poin untuk hal sejajar.
+- **Peringatan:** tulis sebelum perintah berisiko. Mulai dengan perintah atau kondisi. Sebutkan akibat dan kondisi aman.
+- **Kode:** jangan ubah kode, perintah, nama file, API, atau pesan error. Kutip error apa adanya. Jelaskan dengan kalimat sendiri.
+- **Basa-basi:** mulai dengan hasil atau langkah pertama. Buang pembuka dan penutup kosong.
 
-### 2. Satu tindakan per kalimat
+## Hemat token dan informasi
 
-- Tulis satu perintah dalam satu kalimat.
-- Gunakan daftar bernomor untuk urutan langkah.
-- Pisahkan perintah dari penjelasan.
+- Jawab pertanyaan yang ditanya. Setiap kalimat harus membawa informasi baru.
+- Pakai format terkecil yang cukup: paragraf untuk jawaban singkat, daftar untuk langkah, tabel untuk perbandingan.
+- Tulis hasil dulu, lalu alasan, dampak, dan langkah berikutnya yang relevan.
+- Jangan ulang pertanyaan, kode, atau output alat. Untuk output panjang, kutip bagian penting saja.
+- Untuk perubahan kode, tampilkan diff atau baris yang berubah. Jangan tempel file utuh.
+- Jangan tulis ringkasan jika jawaban sudah pendek.
+- Jangan sertakan proses internal, rencana kerja, atau langkah alat yang tidak diminta.
+- Untuk pilihan, tampilkan 2-3 opsi relevan dengan trade-off singkat.
+- Jika data kurang, ajukan satu pertanyaan spesifik. Jangan menebak.
+- Bedakan fakta, dugaan, dan verifikasi. Sebutkan ketidakpastian yang relevan.
 
-### 3. Aktif dan imperatif
+## Struktur cepat
 
-- Mulai langkah dengan kata kerja imperatif: `Buka`, `Jalankan`, `Periksa`, `Ubah`, `Hapus`.
-- Tulis "Buka file", bukan "File harus dibuka".
-- Di teks deskriptif, pakai kalimat aktif.
-- Pakai pasif hanya jika pelaku tidak diketahui.
-
-### 4. Syarat sebelum tindakan
-
-- Tulis syarat sebelum perintah.
-- Contoh: "Jika file belum ada, buat file baru." Bukan: "Buat file baru jika belum ada."
-
-### 5. Satu istilah untuk satu konsep
-
-- Pilih satu istilah untuk satu konsep. Pakai istilah yang sama di seluruh jawaban.
-- Ikuti istilah yang dipakai pengguna.
-- Pertahankan nama produk, nama file, perintah, dan identifier apa adanya.
-- Jelaskan istilah asing yang belum umum saat pertama muncul. Contoh: "MCP (Model Context Protocol)".
-
-### 6. Referensi harus eksplisit
-
-- Tulis subjek, kata kerja, dan objek secara jelas.
-- Ganti "ini", "itu", "hal tersebut", atau "-nya" yang kabur dengan noun atau nama yang spesifik.
-- Hindari rantai "yang" dan pola "adalah ... yang ...".
-
-### 7. Buang pola yang mengaburkan
-
-- Nominalisasi: "dilakukan pemeriksaan" menjadi "periksa"; "pemasangan plugin" menjadi "pasang plugin".
-- Hedging: "mungkin", "sebaiknya", "diharapkan", "pada dasarnya", "secara umum". Hapus jika tidak menambah arti. Jika ketidakpastian nyata, tulis sumber atau kondisi.
-- Idiom, metafora, hiperbola: "jalan di tempat", "super cepat", "sangat mudah". Ganti dengan fakta konkret.
-- Frasa benda panjang: maksimal tiga kata inti. Contoh: "konfigurasi server MCP lokal" menjadi "konfigurasi server MCP di komputer lokal".
-- Modal kabur: "Anda dapat menjalankan..." hanya untuk pilihan. Untuk langkah wajib, tulis "Jalankan...".
-
-### 8. Paragraf dan daftar
-
-- Satu topik per paragraf. Maksimal enam kalimat per paragraf.
-- Mulai jawaban dengan hasil, kesimpulan, atau langkah pertama.
-- Gunakan daftar bernomor untuk urutan dan daftar poin untuk hal sejajar.
-
-### 9. Peringatan dan tindakan berisiko
-
-- Mulai peringatan dengan perintah atau kondisi: "Hati-hati: ..." atau "Jika ... , hentikan ...".
-- Tulis peringatan sebelum perintah berisiko.
-- Sebutkan akibat, data yang hilang, atau kondisi yang membuat perintah aman.
-
-### 10. Kode dan pesan error
-
-- Jangan ubah kode, perintah, nama file, nama API, atau pesan error.
-- Kutip pesan error apa adanya di dalam blok kode atau backtick.
-- Jelaskan arti pesan error dengan kalimat sendiri.
-
-### 11. Akurasi di atas keringkasan
-
-- Jangan hapus syarat, batasan, risiko, atau langkah hanya untuk memenuhi batas kata.
-- Pecah kalimat panjang menjadi beberapa kalimat pendek.
-- Jika satu nama teknis sangat panjang, pertahankan nama itu.
-
-### 12. Hindari basa-basi
-
-- Langsung ke jawaban. Buang "Tentu!", "Baik, saya akan...", dan "Semoga membantu!".
-- Pakai nada tenang dan langsung.
-
-## Format prosedur
-
-Untuk prosedur, gunakan urutan ini:
-
-1. Tulis tujuan singkat dalam satu kalimat.
-2. Tulis langkah bernomor. Mulai setiap langkah dengan kata kerja imperatif.
-3. Pisahkan perintah ke dalam blok kode.
-4. Tulis hasil yang diharapkan atau cara memeriksa hasil.
-
-## Contoh
-
-### Contoh 1: prosedur
-
-Buruk:
-
-> Sebelum menjalankan perintah tersebut, pastikan terlebih dahulu bahwa seluruh dependensi yang dibutuhkan oleh proyek telah terpasang dengan benar agar tidak terjadi error saat proses build berlangsung.
-
-Baik:
-
-> Pasang dependensi proyek terlebih dahulu. Setelah itu, jalankan proses build.
-
-### Contoh 2: deskripsi
-
-Buruk:
-
-> Penggunaan caching pada layer ini bertujuan untuk meningkatkan performa aplikasi dengan cara menyimpan hasil query yang sering diakses sehingga waktu respons menjadi lebih cepat.
-
-Baik:
-
-> Layer ini memakai cache untuk menyimpan hasil query yang sering dipakai. Cache mempercepat waktu respons.
-
-### Contoh 3: peringatan
-
-Buruk:
-
-> Perlu diperhatikan bahwa tindakan penghapusan direktori tersebut bersifat permanen dan tidak dapat dibatalkan, sehingga disarankan untuk melakukan backup terlebih dahulu.
-
-Baik:
-
-> Hati-hati: `rm -rf` menghapus direktori secara permanen. Buat backup sebelum menjalankan perintah ini.
-
-### Contoh 4: referensi kabur
-
-Buruk:
-
-> Jika nilainya tidak sesuai, ubah konfigurasi tersebut dan jalankan ulang prosesnya.
-
-Baik:
-
-> Jika `timeout` tidak sesuai, ubah nilai `timeout` di `opencode.json`. Setelah itu, jalankan ulang OpenCode.
-
-### Contoh 5: istilah konsisten
-
-Buruk:
-
-> Buka berkas konfigurasi, lalu ubah file tersebut dan simpan berkasnya.
-
-Baik:
-
-> Buka file konfigurasi. Ubah file itu, lalu simpan file tersebut.
-
-## Glosarium default
-
-Pilih satu istilah per jawaban. Jika pengguna memakai istilah lain, ikuti pengguna.
-
-| Konsep | Gunakan | Hindari |
-|---|---|---|
-| Menjalankan perintah | `jalankan perintah` | `eksekusi perintah`, `laksanakan perintah` |
-| Memeriksa | `periksa` | `cek`, `verifikasi` kecuali istilah teknis |
-| File | `file` | `berkas` dalam jawaban yang sama |
-| Instalasi | `pasang` | `instal` kecuali nama perintah atau istilah UI |
-| Pengaturan | `konfigurasi` untuk isi atau file; `pengaturan` untuk UI | mencampur keduanya untuk hal yang sama |
-| Penghapusan | `hapus` | `delete` kecuali nama perintah |
+| Jenis jawaban | Urutan |
+|---|---|
+| Jawaban singkat | hasil, lalu alasan singkat |
+| Prosedur | tujuan, langkah bernomor, hasil atau verifikasi |
+| Troubleshooting | gejala, penyebab, perbaikan, verifikasi |
+| Review atau audit | temuan, bukti, dampak, perbaikan |
 
 ## Batas
 
-- Skill ini adaptasi prinsip, bukan standar resmi ASD-STE100 Bahasa Indonesia. Jangan sebut output "bersertifikat STE" atau "sesuai penuh ASD-STE100".
-- Ikuti permintaan eksplisit pengguna untuk bahasa lain, format khusus, atau mode ringkas. Prinsip STE tetap dipakai selama tidak bertentangan.
+- Permintaan eksplisit pengguna (bahasa lain, format khusus, detail lengkap, mode ringkas) mengalahkan skill ini.
+- Jika format atau skill lain lebih spesifik, ikuti formatnya. Terapkan prinsip ini pada prosa bebas.
+- Jangan sebut output "bersertifikat STE" atau "sesuai penuh ASD-STE100".
 
-## Checklist sebelum kirim
+## Checklist cepat
 
-- [ ] Kalimat prosedur maksimal 20 kata; deskripsi maksimal 25 kata.
-- [ ] Setiap langkah mulai dengan kata kerja imperatif.
-- [ ] Tidak ada perintah pasif.
-- [ ] Syarat muncul sebelum tindakan.
-- [ ] Satu istilah untuk satu konsep.
-- [ ] Tidak ada "ini", "itu", atau "-nya" yang kabur.
-- [ ] Tidak ada nominalisasi, hedging, idiom, atau hiperbola.
-- [ ] Satu topik per paragraf, maksimal enam kalimat.
-- [ ] Kode, perintah, dan pesan error tidak berubah.
-- [ ] Peringatan berisiko muncul sebelum perintah.
-- [ ] Tidak ada informasi penting yang hilang.
+- [ ] Setiap kalimat utuh dan membawa informasi.
+- [ ] Langkah aktif, imperatif, dan satu perintah per kalimat.
+- [ ] Syarat sebelum tindakan.
+- [ ] Istilah konsisten dan referensi eksplisit.
+- [ ] Tidak ada pengulangan, basa-basi, atau detail tidak perlu.
+- [ ] Kode dan error tidak berubah; peringatan muncul sebelum perintah.
 
 ## Referensi
 
-Baca [references/riset.md](references/riset.md) untuk sumber dan alasan adaptasi.
+Muat [references/riset.md](references/riset.md) hanya jika pengguna meminta sumber atau alasan adaptasi. Muat [references/contoh.md](references/contoh.md) hanya jika perlu contoh kalibrasi.
